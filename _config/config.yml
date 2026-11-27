@@ -29,6 +29,8 @@ SilverStripe\Dev\TaskRunner:
 # speed up the site...
 SilverStripe\CMS\Controllers\CMSMain:
   enable_dynamic_archive_warning_message: false
+  extensions:
+    - Sunnysideup\CMSNiceties\Extensions\CMSMainSearchFormExtension
 
 SilverStripe\Forms\FormField:
   extensions:
