@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\CMSNiceties\Api;
 
+use Sunnysideup\CmsEditLinkField\Api\CMSEditLinkAPI;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\FormField;
 use SilverStripe\ORM\DataObject;
@@ -9,7 +10,7 @@ use SilverStripe\ORM\FieldType\DBHTMLVarchar;
 
 class AddLinkToHasOneField
 {
-    private const string GET_CMS_API_CLASS_NAME = 'Sunnysideup\\CmsEditLinkField\\Api\\CMSEditLinkAPI';
+    private const string GET_CMS_API_CLASS_NAME = CMSEditLinkAPI::class;
 
     public static function add_link(?FormField $field = null, ?DataObject $object = null)
     {
