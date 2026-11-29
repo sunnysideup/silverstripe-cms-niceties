@@ -222,3 +222,7 @@ MyDataObject:
 SS_DISABLE_SUDO_MODE=true
 
 ```
+
+## Outstanding issues (Silverstripe 6 review)
+
+- composer.json: `symbiote/silverstripe-grouped-cms-menu` (suggest) has no Silverstripe 6 compatible release (requires silverstripe/admin ^1.3 || ^2.0); optional, minor.
