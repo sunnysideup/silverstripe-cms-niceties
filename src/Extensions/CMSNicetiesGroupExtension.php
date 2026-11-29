@@ -33,7 +33,7 @@ class CMSNicetiesGroupExtension extends Extension
     /**
      * The value that administrators get for sorting (higher than any real number of privileges).
      */
-    private const ADMINISTRATOR_SORT_VALUE = 1000000;
+    private const int ADMINISTRATOR_SORT_VALUE = 1000000;
 
     /**
      * Group queries only get the extra columns in the CMS (e.g. Security admin),

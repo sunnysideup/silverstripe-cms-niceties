@@ -67,13 +67,11 @@ trait CMSNicetiesTraitForCMSLinks
     protected function myModelAdminController()
     {
         $modelAdminClassName = $this->Config()->get('primary_model_admin_class');
-        $obj = null;
         if ($modelAdminClassName) {
-            /** @var null|ModelAdmin $obj */
-            $obj = Injector::inst()->get($modelAdminClassName);
+            return Injector::inst()->get($modelAdminClassName);
         }
 
-        return $obj;
+        return null;
     }
 
     /**

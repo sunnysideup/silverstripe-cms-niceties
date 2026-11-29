@@ -9,14 +9,15 @@ use SilverStripe\ORM\FieldType\DBHTMLVarchar;
 
 class AddLinkToHasOneField
 {
-    private const GET_CMS_API_CLASS_NAME = 'Sunnysideup\\CmsEditLinkField\\Api\\CMSEditLinkAPI';
+    private const string GET_CMS_API_CLASS_NAME = 'Sunnysideup\\CmsEditLinkField\\Api\\CMSEditLinkAPI';
+
     public static function add_link(?FormField $field = null, ?DataObject $object = null)
     {
-        if (!$field || !$object) {
+        if (!$field instanceof FormField || !$object instanceof DataObject) {
             return;
         }
         $dbFieldNameWithID = $field->getName();
-        if (substr($dbFieldNameWithID, -2) === 'ID') {
+        if (str_ends_with($dbFieldNameWithID, 'ID')) {
             $dbFieldName = substr((string) $dbFieldNameWithID, 0, -2);
         } else {
             $dbFieldName = $dbFieldNameWithID;
