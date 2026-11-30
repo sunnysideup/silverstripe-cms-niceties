@@ -19,7 +19,7 @@ class AddLinkToHasOneField
         }
         $dbFieldNameWithID = $field->getName();
         if (str_ends_with($dbFieldNameWithID, 'ID')) {
-            $dbFieldName = substr((string) $dbFieldNameWithID, 0, -2);
+            $dbFieldName = substr($dbFieldNameWithID, 0, -2);
         } else {
             $dbFieldName = $dbFieldNameWithID;
         }
