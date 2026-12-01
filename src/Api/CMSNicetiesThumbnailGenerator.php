@@ -5,6 +5,7 @@ namespace Sunnysideup\CMSNiceties\Api;
 use Psr\Log\LoggerInterface;
 use Psr\SimpleCache\CacheInterface;
 use SilverStripe\AssetAdmin\Model\ThumbnailGenerator;
+use SilverStripe\Assets\File;
 use SilverStripe\Assets\Storage\AssetContainer;
 use SilverStripe\Core\Convert;
 use SilverStripe\Core\Injector\Injector;
@@ -25,6 +26,9 @@ use Throwable;
  * CMSNicetiesThumbnailController instead. The browser requests that URL for the tiles actually
  * shown, each in its own request, so every image gets its own memory and a failure only
  * affects that one image.
+ *
+ * Files that show as missing only because their hash is out of date (the file is on disk)
+ * are repaired on the fly, see FileHashRepair.
  *
  * Before resampling an image, we estimate how much memory it needs, raise the memory limit
  * if we can, and skip it if we cannot. Images that cannot be resampled
@@ -95,6 +99,12 @@ class CMSNicetiesThumbnailGenerator extends ThumbnailGenerator
     public function generateThumbnailLink(AssetContainer $file, $width, $height, $graceful = false)
     {
         $link = parent::generateThumbnailLink($file, $width, $height, $graceful);
+        if (null === $link && ! $file->exists() && FileHashRepair::singleton()->repair($file)) {
+            // the file was there all along, only its hash was out of date.
+            $file = File::get()->byID($file->ID) ?: $file;
+            $link = parent::generateThumbnailLink($file, $width, $height, $graceful);
+        }
+
         if (null !== $link || ! $file->exists() || ! $file->getIsImage()) {
             return $link;
         }
