@@ -1,0 +1,26 @@
+---
+Name: cms-niceties-asset-admin-thumbnails
+After: '#assetadminthumbnails'
+Only:
+  moduleexists: 'silverstripe/asset-admin'
+---
+SilverStripe\Core\Injector\Injector:
+  SilverStripe\AssetAdmin\Model\ThumbnailGenerator.assetadmin:
+    class: Sunnysideup\CMSNiceties\Api\CMSNicetiesThumbnailGenerator
+  SilverStripe\AssetAdmin\Model\ThumbnailGenerator.assetadminopen:
+    class: Sunnysideup\CMSNiceties\Api\CMSNicetiesThumbnailGenerator
+    properties:
+      DeferGeneration: true
+  Psr\SimpleCache\CacheInterface.cmsnicetiesthumbnails:
+    factory: SilverStripe\Core\Cache\CacheFactory
+    constructor:
+      namespace: "cmsnicetiesthumbnails"
+---
+Name: cms-niceties-asset-admin-thumbnail-route
+After: 'framework/routes#coreroutes'
+Only:
+  moduleexists: 'silverstripe/asset-admin'
+---
+SilverStripe\Control\Director:
+  rules:
+    'cms-niceties-thumbnail/$ID!/$Width!/$Height!': Sunnysideup\CMSNiceties\Control\CMSNicetiesThumbnailController

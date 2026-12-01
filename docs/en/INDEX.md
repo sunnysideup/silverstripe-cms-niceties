@@ -1,5 +1,39 @@
+# Files section: image previews always show
 
-Add any of the Traits to any DataObject to add functionality.
+In the Files section (tile / gallery mode), core only links to thumbnails that already exist on disk and never
+creates missing ones. Images that did not come in through the Files section (older images,
+imports, copied assets, cleaned-up image variants) therefore show no preview.
+
+`Sunnysideup\CMSNiceties\Api\CMSNicetiesThumbnailGenerator` replaces the core thumbnail generator for the Files section
+and upload fields. Thumbnails are not made while the list is built (a site can have tens of thousands of images).
+Instead:
+
+1. The list links a missing thumbnail to `cms-niceties-thumbnail/<id>/<width>/<height>`
+   (`CMSNicetiesThumbnailController`, CMS users only, only the sizes the CMS uses).
+2. The browser requests that URL for the tiles that are actually shown, each in its own PHP request
+   (so each image has its own memory and time).
+3. The controller makes the thumbnail and redirects to it. The next time the list is loaded it links straight to the file.
+
+Memory:
+
+- Before resampling, memory is estimated from the file size and the pixel dimensions (read from the file header, the image is not loaded).
+- If needed, the memory limit is raised for that request, up to `max_memory_limit` (default `512M`).
+- Images over `max_pixels` (default 100 million) or that need more than `max_memory_limit` are not resampled.
+- Before an image is resampled it is marked in a cache. If PHP dies anyway, that mark stays and the original
+  image is shown from then on (one broken tile at most, once). A flush resets these marks.
+- Whatever cannot be resampled (too large, SVG, errors) shows the original file for public images.
+
+Other:
+
+- public thumbnails are linked directly (core drops any thumbnail over 200KB, which is only meant for inline previews of protected files).
+
+Config example:
+
+```yml
+Sunnysideup\CMSNiceties\Api\CMSNicetiesThumbnailGenerator:
+  max_memory_limit: 768M
+  max_pixels: 60000000
+```
 
 # CMSNicetiesEasyRelationshipField
 
