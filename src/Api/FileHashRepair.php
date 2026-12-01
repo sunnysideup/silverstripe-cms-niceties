@@ -103,9 +103,9 @@ class FileHashRepair
             );
 
             return true;
-        } catch (Throwable $e) {
+        } catch (Throwable $throwable) {
             Injector::inst()->get(LoggerInterface::class)->warning(
-                'Could not repair hash of ' . $filename . ': ' . $e->getMessage()
+                'Could not repair hash of ' . $filename . ': ' . $throwable->getMessage()
             );
 
             return false;

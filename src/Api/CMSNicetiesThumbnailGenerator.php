@@ -58,9 +58,9 @@ class CMSNicetiesThumbnailGenerator extends ThumbnailGenerator
      */
     private static $blocked_ttl = 604800;
 
-    private const BASE_MEMORY_OVERHEAD = 16777216;
+    private const int BASE_MEMORY_OVERHEAD = 16777216;
 
-    private const HEADER_BYTES = 524288;
+    private const int HEADER_BYTES = 524288;
 
     protected bool $deferGeneration = false;
 
@@ -85,9 +85,9 @@ class CMSNicetiesThumbnailGenerator extends ThumbnailGenerator
 
         try {
             return parent::generateThumbnail($file, $width, $height);
-        } catch (Throwable $e) {
+        } catch (Throwable $throwable) {
             Injector::inst()->get(LoggerInterface::class)->warning(
-                'Could not create thumbnail for ' . $file->getFilename() . ': ' . $e->getMessage()
+                'Could not create thumbnail for ' . $file->getFilename() . ': ' . $throwable->getMessage()
             );
 
             return null;
@@ -126,7 +126,7 @@ class CMSNicetiesThumbnailGenerator extends ThumbnailGenerator
      */
     public function generateLink(?AssetContainer $thumbnail = null)
     {
-        if ($thumbnail && $thumbnail->exists() && $thumbnail->getIsImage() && $this->hasUrlLinks($thumbnail)) {
+        if ($thumbnail instanceof AssetContainer && $thumbnail->exists() && $thumbnail->getIsImage() && $this->hasUrlLinks($thumbnail)) {
             return $thumbnail->getURL();
         }
 
@@ -236,7 +236,7 @@ class CMSNicetiesThumbnailGenerator extends ThumbnailGenerator
 
     protected function usesGd(): bool
     {
-        return str_contains(get_class(Injector::inst()->get('InterventionImageDriver')), '\\Gd\\');
+        return str_contains(Injector::inst()->get('InterventionImageDriver')::class, '\\Gd\\');
     }
 
     /**

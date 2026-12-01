@@ -24,7 +24,7 @@ use Throwable;
  */
 class CMSNicetiesThumbnailController extends Controller
 {
-    private const URL_SEGMENT = 'cms-niceties-thumbnail';
+    private const string URL_SEGMENT = 'cms-niceties-thumbnail';
 
     private static $allowed_actions = [
         'index',
