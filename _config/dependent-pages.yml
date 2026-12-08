@@ -1,0 +1,6 @@
+---
+Name: cms-niceties-dependent-pages
+---
+SilverStripe\CMS\Model\SiteTree:
+  extensions:
+    - Sunnysideup\CMSNiceties\Extensions\DependentPagesSubsiteExtension

@@ -10,6 +10,25 @@
 
 ## TL;DR
 
+### Dependent pages with Subsites
+
+When Subsites is installed, the dependent pages grid can contain content objects
+without a `Subsite` relation. Opt in to display a blank subsite for those objects
+instead of failing to render the grid:
+
+```yml
+Sunnysideup\CMSNiceties\Extensions\DependentPagesSubsiteExtension:
+  enabled: true
+```
+
+Objects with a `Subsite` relation continue to show its title. The fix is disabled
+by default.
+
+To hide the subsite column when none of the dependent objects has a `Subsite`
+relation, also set `hide_empty_subsite_column: true` on the same extension. The
+whole dependent list is checked, including items on later grid pages. This option
+is disabled by default and requires `enabled: true`.
+
 ### Files section: image previews always show
 
 In the Files section (tile / gallery mode), core only links to thumbnails that already exist on disk and never
