@@ -420,9 +420,7 @@ class CMSNicetiesEasyRelationshipField extends CompositeField
             if ($hasCheckboxSet) {
                 $className = $this->relationClassName;
                 $obj = Injector::inst()->get($className);
-                if (null === $this->dataListForCheckboxSetField) {
-                    $this->dataListForCheckboxSetField = $className::get();
-                }
+                $this->dataListForCheckboxSetField ??= $className::get();
 
                 if ($this->dataListForCheckboxSetField && $this->checkBoxSort) {
                     if (is_string($this->checkBoxSort)) {
@@ -466,9 +464,7 @@ class CMSNicetiesEasyRelationshipField extends CompositeField
 
     public function getGridFieldConfig()
     {
-        if (null === $this->gridFieldConfig) {
-            $this->gridFieldConfig = GridFieldConfig_RelationEditor::create();
-        }
+        $this->gridFieldConfig ??= GridFieldConfig_RelationEditor::create();
 
         return $this->gridFieldConfig;
     }

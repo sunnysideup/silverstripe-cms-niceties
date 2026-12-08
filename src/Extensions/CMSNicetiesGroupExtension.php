@@ -33,7 +33,7 @@ class CMSNicetiesGroupExtension extends Extension
     /**
      * The value that administrators get for sorting (higher than any real number of privileges).
      */
-    private const ADMINISTRATOR_SORT_VALUE = 1000000;
+    private const int ADMINISTRATOR_SORT_VALUE = 1000000;
 
     /**
      * Group queries only get the extra columns in the CMS (e.g. Security admin),
@@ -122,7 +122,7 @@ class CMSNicetiesGroupExtension extends Extension
      */
     protected static function administratorSql(): string
     {
-        $grant = (int) Permission::GRANT_PERMISSION;
+        $grant = Permission::GRANT_PERMISSION;
 
         return '(CASE WHEN'
             . ' EXISTS (SELECT 1 FROM "Permission"'
@@ -144,7 +144,7 @@ class CMSNicetiesGroupExtension extends Extension
      */
     protected static function privilegeCountSql(): string
     {
-        $grant = (int) Permission::GRANT_PERMISSION;
+        $grant = Permission::GRANT_PERMISSION;
 
         return '(CASE WHEN ' . self::administratorSql() . ' = 1 THEN ' . self::ADMINISTRATOR_SORT_VALUE . ' ELSE ('
             . '(SELECT COUNT(DISTINCT "Permission"."Code") FROM "Permission"'

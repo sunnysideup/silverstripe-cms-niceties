@@ -11,13 +11,20 @@ use Sunnysideup\CmsEditLinkField\Api\CMSEditLinkAPI;
 
 trait CMSNicetiesTraitForCMSLinks
 {
+    protected static array $cms_edit_link_cache = [];
+
     public function CMSEditLink()
     {
         if ($this instanceof SiteTree) {
             return parent::CMSEditLink();
         }
 
-        return CMSEditLinkAPI::find_edit_link_for_object($this);
+        // finding the edit link is quite expensive and templates often ask for it several times.
+        if (!$this->exists()) {
+            return CMSEditLinkAPI::find_edit_link_for_object($this);
+        }
+
+        return self::$cms_edit_link_cache[$this->ClassName . '_' . $this->ID] ??= CMSEditLinkAPI::find_edit_link_for_object($this);
     }
 
     public function CMSEditLinkLimited(): string
@@ -67,13 +74,11 @@ trait CMSNicetiesTraitForCMSLinks
     protected function myModelAdminController()
     {
         $modelAdminClassName = $this->Config()->get('primary_model_admin_class');
-        $obj = null;
         if ($modelAdminClassName) {
-            /** @var null|ModelAdmin $obj */
-            $obj = Injector::inst()->get($modelAdminClassName);
+            return Injector::inst()->get($modelAdminClassName);
         }
 
-        return $obj;
+        return null;
     }
 
     /**

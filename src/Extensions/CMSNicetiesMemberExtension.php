@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\CMSNiceties\Extensions;
 
+use SilverStripe\Forms\FormField;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\DatetimeField;
@@ -38,11 +39,11 @@ class CMSNicetiesMemberExtension extends Extension
             $owner->Locale = 'en_GB';
         }
 
-        if ($fields->fieldByName('Root.Main.LoginToken') || $fields->dataFieldByName('LoginToken')) {
+        if ($fields->fieldByName('Root.Main.LoginToken') instanceof FormField || $fields->dataFieldByName('LoginToken') instanceof FormField) {
             $fields->removeByName('LoginToken');
         }
 
-        if ($fields->fieldByName('Root.Main.TokenExpiry') || $fields->dataFieldByName('TokenExpiry')) {
+        if ($fields->fieldByName('Root.Main.TokenExpiry') instanceof FormField || $fields->dataFieldByName('TokenExpiry') instanceof FormField) {
             $fields->removeByName('TokenExpiry');
         }
         if (Permission::check('ADMIN')) {
