@@ -2,6 +2,9 @@
  *  improve CMS header for when there are too many tabs
  */
 @include lg-screen {
+  .cms-content-header-info {
+    width: 100%;
+  }
   .cms-content-header-info,
   .toolbar.toolbar--north {
     flex-wrap: nowrap;

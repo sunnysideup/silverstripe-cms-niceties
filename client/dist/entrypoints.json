@@ -2,22 +2,15 @@
   "entrypoints": {
     "app": {
       "js": [
-        "./runtime.js",
         "./app.js"
       ]
     },
     "main": {
-      "js": [
-        "./runtime.js"
-      ],
       "css": [
         "./main.css"
       ]
     },
     "editor": {
-      "js": [
-        "./runtime.js"
-      ],
       "css": [
         "./editor.css"
       ]
