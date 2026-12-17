@@ -1,0 +1,8 @@
+---
+Name: cms-niceties-hide-cms-fields
+After:
+  - '#CSPHeaders'
+---
+Page:
+  extensions:
+    - Sunnysideup\CMSNiceties\Extensions\HideCMSFieldsExtension

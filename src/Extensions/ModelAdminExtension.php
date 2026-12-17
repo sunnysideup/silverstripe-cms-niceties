@@ -7,6 +7,7 @@ use SilverStripe\Core\Extension;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Lumberjack\Forms\GridFieldSiteTreeState;
+use SilverStripe\Security\Member;
 use SilverStripe\Security\Permission;
 use SilverStripe\Versioned\Versioned;
 use UndefinedOffset\SortableGridField\Forms\GridFieldSortableRows;
@@ -28,7 +29,29 @@ class ModelAdminExtension extends Extension
         'ADMIN',
     ];
 
+    /**
+     * ModelAdmin class names only the default admin (from .env) may see.
+     * Empty by default. Note: if no default admin is set, nobody can access them.
+     *
+     * @var string[]
+     */
+    private static array $default_admin_only_modeladmins = [];
+
     private static int $max_records_to_check_for_can_view = 10000;
+
+    /**
+     * Called by AdminController::canView(); returning false denies access and hides the menu item.
+     */
+    public function alternateAccessCheck($member = null): ?bool
+    {
+        $owner = $this->getOwner();
+        $restricted = $owner->config()->get('default_admin_only_modeladmins');
+        if (in_array($owner::class, $restricted, true)) {
+            return $member instanceof Member && $member->isDefaultAdmin() ? null : false;
+        }
+
+        return null;
+    }
 
     public function updateEditForm($form)
     {

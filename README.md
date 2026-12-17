@@ -10,6 +10,28 @@
 
 ## TL;DR
 
+### Hide CMS fields added by other modules
+
+Removes fields from the SiteTree CMS and Settings forms by name. Data stays in the database.
+`AllowCSSInline` and `AllowJSInline` (firesphere/cspheaders) are hidden by default. To change the list:
+
+```yml
+Sunnysideup\CMSNiceties\Extensions\HideCMSFieldsExtension:
+  fields_to_hide:
+    - SomeField
+```
+
+### Restrict a ModelAdmin to the default admin
+
+Only the default admin (`SS_DEFAULT_ADMIN_USERNAME`) can see and open the listed ModelAdmins.
+Empty by default. If no default admin is set in `.env`, nobody can access them.
+
+```yml
+SilverStripe\Admin\ModelAdmin:
+  default_admin_only_modeladmins:
+    - Firesphere\CSPHeaders\Admins\SRIAdmin
+```
+
 ### Dependent pages with Subsites
 
 When Subsites is installed, the dependent pages grid can contain content objects
