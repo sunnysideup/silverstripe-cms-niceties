@@ -1,6 +1,13 @@
 /**
  *  improve CMS header for when there are too many tabs
  */
+
+// The CMS content area is a column flexbox. The header has a min-height, so it can shrink below its content
+// when the tabs wrap onto a second row, and the tabs then overflow into the form below.
+.cms-content-header {
+  flex-shrink: 0;
+}
+
 @include lg-screen {
   .cms-content-header-info {
     width: 100%;
