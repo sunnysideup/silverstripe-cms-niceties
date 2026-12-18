@@ -1,5 +1,7 @@
 {
   "dist/app.js": "./app.js",
   "dist/main.css": "./main.css",
-  "dist/editor.css": "./editor.css"
+  "dist/editor.css": "./editor.css",
+  "dist/fonts/inter-latin-ext.woff2": "./fonts/inter-latin-ext.258f79f4.woff2",
+  "dist/fonts/inter-latin.woff2": "./fonts/inter-latin.588fc544.woff2"
 }
