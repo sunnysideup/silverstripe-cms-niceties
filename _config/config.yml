@@ -43,18 +43,10 @@ SilverStripe\ORM\FieldType\DBTime:
 SilverStripe\ORM\FieldType\DBDatetime:
   nice_format: 'j.n.Y H:i'
 
-SilverStripe\Security\Security:
-  login_login_recording: true
-
-SilverStripe\Control\Session:
-  cookie_secure: true
-
 SilverStripe\Security\Member:
   extensions:
     - Sunnysideup\CMSNiceties\Extensions\CMSNicetiesMemberExtension
 
-  lock_out_after_incorrect_logins: 15
-  lock_out_delay_mins: 5
 
 SilverStripe\Security\Group:
   extensions:
