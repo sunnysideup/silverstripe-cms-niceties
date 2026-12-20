@@ -1,0 +1,26 @@
+/**
+ * GridField: button row above the table
+ */
+@include lg-screen {
+  /* Style the header */
+
+  .toolbar--content.ss-gridfield-buttonrow.ss-gridfield-buttonrow-before {
+    position: relative;
+    z-index: 999;
+    margin-left: 41px;
+    margin-top: -14px;
+    padding-left: 0.5rem;
+    padding-right: 1rem;
+    margin-bottom: 0rem;
+  }
+  .grid.grid-field.ss-gridfield.field.form-group--no-label {
+    .toolbar--content.ss-gridfield-buttonrow.ss-gridfield-buttonrow-before {
+      padding-left: 1rem;
+    }
+  }
+
+  .ss-gridfield-add-new-multi-class {
+    padding-left: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+}

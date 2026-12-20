@@ -1,26 +1,46 @@
-@import "./scss/helpers/_mixins";
-@import "./scss/types/assets";
-@import "./scss/types/body";
-@import "./scss/types/add-page";
-@import "./scss/types/archives";
-@import "./scss/types/bulk-manager";
-@import "./scss/types/colorpalettefield";
-@import "./scss/types/file-editing";
-@import "./scss/types/form-fields";
-@import "./scss/types/elemental";
-@import "./scss/types/gridfield-fixes";
-@import "./scss/types/gridfield-has-one";
-@import "./scss/types/gridfield-state";
-@import "./scss/types/grouped-menu-items";
-@import "./scss/types/linkfield";
-@import "./scss/types/left";
-@import "./scss/types/loading";
-@import "./scss/types/main";
-@import "./scss/types/model-search";
-@import "./scss/types/record-summary";
-@import "./scss/types/site-tree-tree";
-@import "./scss/types/site-tree-results";
-@import "./scss/types/tabs";
-@import "./scss/types/task-runner";
-@import "./scss/types/typography";
-@import "./scss/types/userdefinedforms";
+// Source layout (see client/README.md). Order matters: later files win on equal specificity.
+
+// 1. helpers
+@import "./scss/helpers/colors";
+@import "./scss/helpers/mixins";
+
+// 2. base: fonts and element defaults
+@import "./scss/base/fonts";
+@import "./scss/base/typography";
+
+// 3. layout: CMS chrome (content area, header, tabs, left menu)
+@import "./scss/layout/content-area";
+@import "./scss/layout/content-header";
+@import "./scss/layout/content-header-tabs";
+@import "./scss/layout/left-menu";
+@import "./scss/layout/top-bar-lines";
+
+// 4. components: reusable pieces
+@import "./scss/components/alerts";
+@import "./scss/components/buttons";
+@import "./scss/components/form-fields";
+@import "./scss/components/gridfield/table";
+@import "./scss/components/gridfield/toolbar";
+@import "./scss/components/gridfield/add-existing";
+@import "./scss/components/gridfield/fieldset";
+@import "./scss/components/gridfield/state";
+@import "./scss/components/gridfield/has-one";
+@import "./scss/components/model-search";
+@import "./scss/components/record-summary";
+@import "./scss/components/tab-pane";
+@import "./scss/components/task-runner";
+
+// 5. pages: specific CMS sections
+@import "./scss/pages/add-page";
+@import "./scss/pages/archives";
+@import "./scss/pages/assets";
+@import "./scss/pages/file-editing";
+@import "./scss/pages/site-tree-results";
+@import "./scss/pages/site-tree-tree";
+
+// 6. third-party modules
+@import "./scss/third-party/bulk-manager";
+@import "./scss/third-party/colorpalettefield";
+@import "./scss/third-party/elemental";
+@import "./scss/third-party/linkfield";
+@import "./scss/third-party/userdefinedforms";

@@ -1,6 +1,6 @@
 @include lg-screen {
   .cms .cms-content {
-    background-color: #fff !important;
+    background-color: var(--bs-white) !important;
   }
   :not(.pages-controller-cms-content) .cms-content-header.vertical-align-items {
     align-content: flex-start;
@@ -13,13 +13,13 @@
     flex-wrap: nowrap;
     align-items: flex-start;
     padding-left: 1rem;
-    border-color: #7472ce !important;
-    // background-color: #6610f215 !important;
+    border-color: var(--cmsn-accent) !important;
+    // background-color: var(--cmsn-indigo-tint) !important;
     .breadcrumb__container {
       padding-top: 0.5rem !important;
       h2 {
         padding-top: 0rem !important;
-        color: var(--indigo, #6610f2) !important;
+        color: var(--bs-indigo) !important;
       }
     }
     .breadcrumbs-wrapper {
@@ -36,7 +36,7 @@
 
   .toolbar--north.cms-content-header.vertical-align-items {
     display: block;
-    background-color: #fff;
+    background-color: var(--bs-white);
     margin-top: 0.3rem;
     .cms-content-header-tabs.cms-tabset-nav-primary {
       margin-top: -1rem;
@@ -48,7 +48,7 @@
   }
 
   .breadcrumbs-wrapper .crumb.last {
-    color: var(--indigo, #6610f2) !important;
+    color: var(--bs-indigo) !important;
   }
 
   .cms-content-header,
@@ -57,17 +57,17 @@
   #Form_fileSelectForm .nav-tabs {
     margin-top: 0 !important;
     * {
-      color: #222 !important;
+      color: var(--cmsn-text-dark) !important;
     }
     .ui-state-active,
     a.active {
-      color: var(--indigo, #6610f2) !important;
-      border-color: var(--indigo, #6610f2) !important;
+      color: var(--bs-indigo) !important;
+      border-color: var(--bs-indigo) !important;
       * {
-        color: var(--indigo, #6610f2) !important;
+        color: var(--bs-indigo) !important;
       }
       a {
-        border-color: var(--indigo, #6610f2) !important;
+        border-color: var(--bs-indigo) !important;
       }
     }
   }
@@ -76,22 +76,24 @@
   .nav-tabs .nav-link.active:active,
   .nav-tabs .nav-link.active:focus,
   .nav-tabs .nav-link.active:hover {
-    color: var(--indigo, #6610f2);
-    border-color: var(--indigo, #6610f2) !important;
+    color: var(--bs-indigo);
+    border-color: var(--bs-indigo) !important;
   }
 
   form#Form_ItemEditForm .cms-content-header {
     margin-top: 0 !important;
+    // TODO: --light does not exist in Silverstripe 5, so this line is ignored (background stays transparent).
+    // Use var(--bs-light) to make it work.
     background-color: var(--light) !important;
-    border-color: rgba(103, 16, 242, 0.314) !important;
+    border-color: var(--cmsn-accent-border) !important;
   }
 
   form#Form_ItemEditForm .cms-content-header-info {
-    background-color: #6610f215 !important;
-    border-bottom: 1px solid #ced5e1;
+    background-color: var(--cmsn-indigo-tint) !important;
+    border-bottom: 1px solid var(--bs-border-color);
     margin: -0.5rem -1.5rem 1.5rem !important;
     padding: 0.5rem 1.5rem !important;
-    border-color: var(--indigo, #6610f2) !important;
+    border-color: var(--bs-indigo) !important;
   }
 
   form#Form_ItemEditForm {

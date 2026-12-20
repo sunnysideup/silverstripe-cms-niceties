@@ -34,7 +34,7 @@
       .ui-tabs {
         .ui-tabs-nav {
           float: none;
-          border-bottom: 1px solid var(--grey, #566b8d);
+          border-bottom: 1px solid var(--bs-secondary);
         }
       }
     }
@@ -61,7 +61,7 @@
   .cms-content-header-tabs .ui-tabs-nav.cms-tabset-nav-primary li {
     margin-left: 0.6154rem;
     a:hover {
-      border-color: var(--indigo, #6610f2) !important;
+      border-color: var(--bs-indigo) !important;
     }
     &:first-child {
       a {
@@ -72,9 +72,6 @@
   .ui-tabs .cms-content-header-tabs .ui-tabs-nav {
     margin-top: 0;
   }
-  #settings-controller-cms-content .ui-tabs-nav {
-    margin-top: -0.88rem !important;
-  }
 
   .cms-content-header-tabs .ui-tabs-nav.cms-tabset-nav-primary li a {
     border-bottom: 0.15385rem solid transparent;
@@ -83,6 +80,8 @@
   .validationerror .panel--padded .ui-tabs-nav .tab-attention,
   .validationerror .toolbar--north .ui-tabs-nav .tab-attention {
     border-radius: 0;
+    // TODO: --red does not exist in Silverstripe 5, so colour and background below are ignored.
+    // Use var(--bs-red) to make them work.
     color: var(--red) !important;
     display: block;
     margin-left: 0;
@@ -98,38 +97,58 @@
     height: 10px;
     text-indent: -9999px;
   }
-  .panel {
-    .tab-pane {
-      /**
-       * Do NOT use will-change / transform / filter here (or leave them behind
-       * after the animation through fill-mode "forwards"/"both").
-       * They turn the tab pane into the containing block for position: fixed
-       * descendants, which breaks the full-screen mode of the HTMLEditorField
-       * (the editor is then sized to the viewport, but offset by the tab pane's position).
-       */
-      transition: opacity 270ms ease-out;
-    }
+}
 
-    .tab-pane[aria-hidden="true"] {
-      display: none;
-    }
+/**
+ * Header tabs turned into a dropdown (see js/tabs-dropdown.js) when they do not fit in one row.
+ * The tab list stays in the page (hidden, at the full width) so the script can keep measuring it.
+ */
+.cms-content-header-tabs {
+  .cmsn-tabs-select {
+    display: none;
+  }
 
-    .tab-pane[aria-hidden="false"] {
-      animation: softReveal 270ms ease-out backwards;
+  // Not checked by the script yet: show nothing, and keep the height of one row so the page does not jump.
+  // Safety net: if the script never runs, the tabs show after 1.5 seconds.
+  &:not(.cmsn-tabs--checked) {
+    max-height: 52px;
+    overflow: hidden;
+    animation: cmsn-tabs-reveal-bar 0s 1.5s forwards;
+    > ul {
+      visibility: hidden;
+      animation: cmsn-tabs-reveal-list 0s 1.5s forwards;
     }
   }
 
-  @keyframes softReveal {
-    0% {
-      opacity: 0;
-      // transform: translateY(10px);
-      // filter: blur(2px);
+  &.cmsn-tabs--dropdown {
+    position: relative;
+    width: 100%;
+
+    > ul.ui-tabs-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    60% {
-      opacity: 0.5;
+
+    > .cmsn-tabs-select {
+      display: block;
+      max-width: 24rem;
+      margin: 0.6rem 0 0.6rem 0.6154rem; // same left margin as the breadcrumbs, so it lines up with the title
     }
-    100% {
-      opacity: 1;
-    }
+  }
+}
+
+@keyframes cmsn-tabs-reveal-bar {
+  to {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@keyframes cmsn-tabs-reveal-list {
+  to {
+    visibility: visible;
   }
 }

@@ -1,0 +1,117 @@
+/**
+ * Sunny Side Up yellow line under the top bars.
+ *
+ *  - left: the site name block at the top of the menu (53px high, line = its bottom border)
+ *  - right: the header of every main section (Pages, ModelAdmin lists and edit forms, Settings, Files ...)
+ *
+ * Right side: the line is a bar drawn at the same height as the left line (53px - line thickness from the top
+ * of the header), not the header's own border. Headers can have two rows (title + tabs) and rem based heights,
+ * so a border would land under the tabs or on a fraction of a pixel. A bar at a fixed offset always lines up.
+ * The header keeps a thin grey border at its real bottom.
+ *
+ * `body.cms` (and the `:not(...)` selector) make these win over the !important border colours in content-header.scss.
+ * Not wrapped in lg-screen: the line shows on small screens too.
+ */
+body.cms .cms-sitename {
+  border-bottom: var(--cmsn-bar-line) solid var(--cmsn-yellow) !important;
+}
+
+/* Left keeps the core blue background with white text; only the name is uppercase. */
+body.cms .cms-sitename {
+  text-transform: uppercase;
+}
+
+body.cms .cms-content-header,
+body.cms :not(.pages-controller-cms-content) .cms-content-header.north,
+body.cms .toolbar.toolbar--north {
+  position: relative; // the bar below is positioned against the header
+  border-bottom: 1px solid var(--bs-border-color) !important;
+}
+
+body.cms .cms-content-header::after,
+body.cms :not(.pages-controller-cms-content) .cms-content-header.north::after,
+body.cms .toolbar.toolbar--north::after {
+  content: "";
+  position: absolute;
+  top: calc(53px - var(--cmsn-bar-line));
+  right: 0;
+  left: 0;
+  height: var(--cmsn-bar-line);
+  background-color: var(--cmsn-yellow);
+  pointer-events: none;
+}
+
+/**
+ * Everything above the yellow line is white. Drawn as a background image of the same height as the bar offset,
+ * so a second row (tabs below the line) keeps its normal background.
+ */
+body.cms .cms-content-header,
+body.cms :not(.pages-controller-cms-content) .cms-content-header.north,
+body.cms .toolbar.toolbar--north {
+  background-image: linear-gradient(var(--bs-white), var(--bs-white));
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% calc(53px - var(--cmsn-bar-line));
+}
+
+/**
+ * Title of the section (breadcrumb): same blue as the top of the left menu.
+ * !important: content-header.scss colours everything in the header (#222 / indigo) with !important.
+ */
+body.cms .cms-content-header .breadcrumbs-wrapper .crumb,
+body.cms .cms-content-header .breadcrumbs-wrapper .sep,
+body.cms .cms-content-header .breadcrumb__container h2,
+body.cms .cms-content-header h2.breadcrumb__item-title,
+body.cms .toolbar.toolbar--north .breadcrumbs-wrapper .crumb,
+body.cms .toolbar.toolbar--north .breadcrumbs-wrapper .sep,
+body.cms .toolbar.toolbar--north .breadcrumb__container h2,
+body.cms .toolbar.toolbar--north h2.breadcrumb__item-title {
+  color: var(--cmsn-menu-blue) !important; // all breadcrumb text (parents, separators and the last crumb) is one colour
+}
+
+/**
+ * Breadcrumbs: core shows the last crumb (the title) as a block on its own line, which leaves the separator
+ * before it hanging at the end of the first line ("Surveys / Survey /"). Hide that one.
+ */
+body.cms .breadcrumbs-wrapper .sep:has(+ .crumb.last) {
+  display: none;
+}
+
+/**
+ * Bring the breadcrumbs closer to the back arrow (was 13px: 5px button margin + 8px breadcrumb margin).
+ * What remains is the 10px padding inside the button.
+ */
+body.cms .toolbar__back-button {
+  margin-right: 0;
+}
+
+// more specific than the .breadcrumbs-wrapper margin in content-header.scss
+body.cms .cms-content-header-info .toolbar__back-button + .breadcrumbs-wrapper {
+  margin-left: 0;
+}
+
+/* the record edit form tints the title row; keep it white like the others */
+body.cms form#Form_ItemEditForm .cms-content-header-info {
+  background-color: transparent !important;
+}
+
+/**
+ * Headers with two rows (title row, then tabs): the title row is at least 53px, so the tabs start below the line.
+ * (In a one row header such as Pages the title row stays at the core 52px, which keeps the header at 53px.)
+ */
+body.cms #ModelAdmin .cms-content-header.north .cms-content-header-info {
+  min-height: 53px; // matches the left .cms-sitename height
+  box-sizing: border-box;
+}
+
+/**
+ * Edit form of a record (ModelAdmin item, GridField detail form): #Form_ItemEditForm.
+ * content-header.scss pulls the title row up with a negative top margin (about 7px too high for the line).
+ * Reset it and give the row the same 53px height. Its own bottom border (end of the title row) is hidden under the bar.
+ * `body.cms form#Form_ItemEditForm` is needed to outrank the #Form_ItemEditForm rules in content-header.scss.
+ */
+body.cms form#Form_ItemEditForm .cms-content-header-info {
+  margin-top: 0 !important;
+  min-height: 53px;
+  box-sizing: border-box;
+}

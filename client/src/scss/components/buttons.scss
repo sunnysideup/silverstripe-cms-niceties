@@ -1,0 +1,10 @@
+/**
+ * Buttons
+ */
+@include lg-screen {
+  .btn.action.ss-ui-action-constructive {
+    background-color: var(--cmsn-success);
+    border-color: var(--cmsn-success);
+    color: var(--bs-white);
+  }
+}

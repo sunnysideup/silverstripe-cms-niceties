@@ -1,0 +1,81 @@
+/**
+ * GridField: table, header rows, icon cells and cell padding
+ */
+@include lg-screen {
+  .ss-gridfield-item img {
+    max-height: 50px;
+    max-width: 50px;
+  }
+
+  table.grid-field__table {
+    width: 100%;
+    border-collapse: collapse;
+    position: relative !important;
+    thead {
+      th {
+        // position: sticky !important;
+        // top: 0;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        border-bottom: 1px solid var(--cmsn-line) !important;
+        background-color: var(--cmsn-gridfield-soft) !important; // other header rows (filter etc.); column headings: see tr.sortable-header
+        // background-color: rgb(255 251 239 / 100%) !important;
+        // background-color: #ffc1070b !important;
+        // color: #f6c445 !important;
+        &:hover {
+          button {
+            background-color: var(--cmsn-gridfield-header-hover) !important;
+          }
+        }
+        span.non-sortable {
+          line-height: 18px !important;
+        }
+      }
+      tr.grid-field__title-row {
+        // optional row with the gridfield title (not on every gridfield)
+        th {
+          background-color: var(--cmsn-gridfield-soft) !important;
+          h2 {
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            font-weight: bold;
+            color: var(--cmsn-menu-blue) !important;
+          }
+          .pagination-records-number {
+            display: none;
+          }
+        }
+      }
+      // column headings of the individual fields: same grey as the rest, with a yellow accent line underneath
+      tr.sortable-header th {
+        border-bottom: 1px solid var(--cmsn-yellow) !important;
+        color: var(--cmsn-menu-blue);
+        // the sort buttons and unsortable labels set their own colour
+        button,
+        .non-sortable {
+          color: var(--cmsn-menu-blue);
+        }
+      }
+    }
+    td.gridfield-icon {
+      font-size: 0px;
+      width: 1em;
+      &:hover {
+        background-color: var(--cmsn-hover-bg);
+        position: absolute;
+        width: auto;
+        font-size: 1em;
+        z-index: 1;
+      }
+    }
+  }
+
+  .grid-field__table th,
+  .grid-field__table td {
+    padding: 0.6rem 1rem !important;
+  }
+
+  .sortablerowsheading {
+    background-color: rgb(var(--bs-success-rgb) / 6.67%) !important;
+  }
+}

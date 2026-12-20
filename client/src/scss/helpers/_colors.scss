@@ -1,0 +1,62 @@
+/**
+ * Colours
+ *
+ * 1. Use the official Silverstripe CMS (Bootstrap 5) variables wherever one exists:
+ *      --bs-white, --bs-indigo, --bs-yellow, --bs-success, --bs-secondary, --bs-gray,
+ *      --bs-body-color, --bs-border-color, --bs-primary, plus the channel versions
+ *      (--bs-black-rgb, --bs-success-rgb ...) when you need transparency:
+ *      rgb(var(--bs-black-rgb) / 26%).
+ *    They are defined in vendor/silverstripe/admin/client/dist/styles/bundle.css (:root).
+ *
+ * 2. Everything else is in the list below, so there is no loose hex code in the other files.
+ *    Prefix: --cmsn- (cms niceties). Change a value here and it changes everywhere.
+ *
+ * Do NOT use --indigo, --grey, --light, --red, --tile-box-shadow: those are Silverstripe 4
+ * names and do not exist in the Silverstripe 5 CMS.
+ */
+:root {
+  // status messages (alerts, constructive button)
+  --cmsn-success: #3fa142;
+  --cmsn-success-bg: #e9f6e9;
+  --cmsn-error: #cf3f00;
+  --cmsn-error-border: #862901;
+  --cmsn-warning: #e9d104;
+  --cmsn-warning-bg: #fefbde;
+
+  // text and greys
+  --cmsn-text-dark: #222;
+  --cmsn-grey-light: #eee;
+  --cmsn-grey-mid: #999;
+
+  // Sunny Side Up brand
+  --cmsn-yellow: #f7cd55;
+  --cmsn-bar-line: 3px; // thickness of the yellow line under the top bars
+
+  // accent (header, current menu item)
+  --cmsn-accent: #7472ce;
+  --cmsn-accent-border: color-mix(in srgb, var(--bs-indigo) 31.4%, transparent);
+  --cmsn-indigo-tint: color-mix(in srgb, var(--bs-indigo) 8.2353%, transparent);
+
+  // blue of the left menu header in the core CMS (.cms-menu__header)
+  --cmsn-menu-blue: #005a93;
+
+  // left menu / task runner blue, as channels so it can take transparency
+  --cmsn-blue-dark-rgb: 0 78 127;
+  --cmsn-blue-hover: #1a5a93;
+
+  // blue-grey lines and surfaces
+  --cmsn-line: #dbe0e9;
+  --cmsn-surface: #f6f7f8;
+  --cmsn-hover-bg: #f0f4f7;
+
+  // gridfield
+  // Rule: no colour over another colour. The whole gridfield (fieldset, button row, title row, header rows, footer)
+  // is ONE opaque really-light grey. Accent: yellow bottom border on the column headings.
+  --cmsn-gridfield-soft: var(--bs-light-bg-subtle); // #f6f8fa, a touch lighter than the page (--bs-body-bg #f4f6f8)
+  --cmsn-gridfield-header-hover: #005a9311;
+  --cmsn-gridfield-border: #c0aaf555;
+
+  // site tree
+  --cmsn-tree-hover: rgba(180, 204, 255, 0.33);
+  --cmsn-tree-selected: rgba(180, 204, 255, 0.67);
+}

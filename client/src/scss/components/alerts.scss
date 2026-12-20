@@ -1,0 +1,41 @@
+/**
+ * Alert / status message at the top of the edit form
+ */
+@include lg-screen {
+  #Form_ItemEditForm_error.alert.bad,
+  #Form_ItemEditForm_error.alert.alert-error {
+    background-color: var(--cmsn-error) !important;
+    color: var(--bs-white) !important;
+    border-color: var(--cmsn-error-border) !important;
+    a,
+    a:link,
+    a:visited,
+    * {
+      color: var(--bs-white) !important;
+    }
+  }
+
+  #Form_ItemEditForm_error.alert.alert-success,
+  #Form_ItemEditForm_error.alert.good {
+    background-color: var(--cmsn-success-bg) !important;
+    border-color: var(--cmsn-success) !important;
+    color: var(--cmsn-text-dark) !important;
+    a:link,
+    a:visited,
+    * {
+      color: var(--cmsn-text-dark) !important;
+    }
+  }
+
+  #Form_ItemEditForm_error.alert,
+  #Form_ItemEditForm_error.alert {
+    background-color: var(--cmsn-warning-bg) !important;
+    border-color: var(--cmsn-warning) !important;
+    color: var(--cmsn-text-dark) !important;
+    a:link,
+    a:visited,
+    * {
+      color: var(--cmsn-text-dark) !important;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+/**
+ * General content area and panel fixes
+ */
+@include lg-screen {
+  .flexbox-area-grow {
+    overflow-x: hidden;
+  }
+
+  .panel {
+    .toolbar--content {
+      margin-top: 0 !important;
+    }
+  }
+}

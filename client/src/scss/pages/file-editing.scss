@@ -13,4 +13,11 @@
   .griddle-footer > div {
     align-items: flex-end;
   }
+
+  #Form_fileSelectForm_LastEdited_Holder,
+  #Form_fileEditForm_LastEdited_Holder {
+    clear: both;
+    padding-top: 1rem;
+    display: block;
+  }
 }

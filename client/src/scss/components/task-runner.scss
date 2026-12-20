@@ -1,6 +1,9 @@
-/* This file is manually maintained, it is not generated from SCSS sources */
-
 /**
+ * Task runner (dev/tasks)
+ *
+ * Note: dist/css/app_task-runner.css is a hand-maintained, unwrapped copy of these rules.
+ * It is loaded by _config/config.yml on the dev/tasks page, so keep both in sync.
+ *
  * holder of tasks
  */
 @include lg-screen {
@@ -41,18 +44,18 @@
     display: inline-block;
     padding: 6px 10px;
     text-decoration: none;
-    color: #43536d;
-    border: 1px solid #ced5e1;
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
     border-radius: 5px;
-    background-color: #f6f7f8;
+    background-color: var(--cmsn-surface);
   }
 
   /**
  * task button hover
  */
   .task__item > div:last-child .task__button:hover {
-    color: #fff;
-    background-color: #1a5a93;
+    color: var(--bs-white);
+    background-color: var(--cmsn-blue-hover);
   }
 
   /**
@@ -65,7 +68,7 @@
     .task__item {
       display: grid;
       padding: 0;
-      border-top: 1px solid #004e7f;
+      border-top: 1px solid rgb(var(--cmsn-blue-dark-rgb));
       width: 100%;
       grid-gap: 10px;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
@@ -75,7 +78,7 @@
    * show current row
    */
     .task__item:hover {
-      background-color: #eee;
+      background-color: var(--cmsn-grey-light);
     }
 
     /**
@@ -97,7 +100,7 @@
    */
     .task__item > div:first-child div.task__description {
       font-size: 0.7rem;
-      color: #999;
+      color: var(--cmsn-grey-mid);
     }
 
     /**
@@ -105,7 +108,7 @@
    */
     .task__item:hover > div:first-child div.task__description {
       font-size: 1rem;
-      color: #000;
+      color: rgb(var(--bs-black-rgb));
     }
 
     /**

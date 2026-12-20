@@ -17,7 +17,7 @@
               border: none !important;
               td {
                 border: none !important;
-                border-bottom: 1px solid #dbe0e9 !important;
+                border-bottom: 1px solid var(--cmsn-line) !important;
                 &.col-i18n_singular_name,
                 &.col-LastEdited {
                   display: none !important;

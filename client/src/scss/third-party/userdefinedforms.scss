@@ -1,3 +1,14 @@
+/**
+ * silverstripe/userforms
+ */
+@include lg-screen {
+  // fix for user-defined forms.
+  .uf-field-editor .sticky-buttons {
+    top: 0 !important;
+  }
+}
+
+// disabled:
 // #Root_FormFields {
 //   .uf-field-editor {
 //     .toolbar--content {

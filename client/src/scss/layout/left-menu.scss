@@ -1,3 +1,10 @@
+/**
+ * Left hand CMS menu
+ */
+.cms-menu__list .opened {
+  border-left: none !important;
+}
+
 @include lg-screen {
   .cms-menu__list {
     > .link.children,
@@ -5,13 +12,13 @@
       position: relative;
       opacity: 0.95 !important;
       > a {
-        border-top: 1px solid #004e7f55;
+        border-top: 1px solid rgb(var(--cmsn-blue-dark-rgb) / 33.33%);
         &:hover {
           opacity: 1 !important;
-          color: #fff !important;
-          background-color: #004e7f55 !important;
+          color: var(--bs-white) !important;
+          background-color: rgb(var(--cmsn-blue-dark-rgb) / 33.33%) !important;
           * {
-            color: #fff !important;
+            color: var(--bs-white) !important;
           }
         }
         .menu__icon {
@@ -38,39 +45,39 @@
         .current {
           a {
             font-weight: bold;
-            color: var(--indigo, #6610f2) !important;
+            color: var(--bs-indigo) !important;
             .menu__icon {
-              color: var(--indigo, #6610f2) !important;
+              color: var(--bs-indigo) !important;
             }
           }
         }
       }
       &.opened {
-        background-color: #004e7f22;
+        background-color: rgb(var(--cmsn-blue-dark-rgb) / 13.33%);
         border: none !important;
       }
     }
     > .current.children > a {
       > .menu__icon {
-        color: #fff !important;
+        color: var(--bs-white) !important;
       }
       .opened {
         border: none !important;
         .menu__icon {
-          color: var(--indigo, #6610f2) !important;
+          color: var(--bs-indigo) !important;
         }
       }
     }
     > .current.children {
-      color: #fff !important;
-      background-color: #7472ce !important;
+      color: var(--bs-white) !important;
+      background-color: var(--cmsn-accent) !important;
       > a {
         box-shadow: none !important;
-        border-left: 1px solid #7472ce !important;
+        border-left: 1px solid var(--cmsn-accent) !important;
         .text,
         .toggle-children {
           font-weight: bold;
-          color: #fff !important;
+          color: var(--bs-white) !important;
         }
       }
     }
@@ -102,9 +109,22 @@
       }
     }
   }
-  .panel {
-    .toolbar--content {
-      margin-top: 0 !important;
+}
+
+/**
+ * The selected item in the left menu always has a purple font (text and icon), also on hover and focus.
+ * Not for the open groups (Advanced, System: li.children), which have a white font on a coloured background;
+ * the selected item inside such a group is purple above.
+ */
+.cms-menu__list li.current:not(.children) {
+  > a,
+  > a:hover,
+  > a:focus,
+  > a:active {
+    &,
+    .text,
+    .menu__icon {
+      color: var(--bs-indigo) !important;
     }
   }
 }

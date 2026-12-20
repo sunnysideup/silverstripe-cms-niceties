@@ -1,0 +1,39 @@
+/**
+ * Tab panes: soft reveal when switching tabs
+ */
+@include lg-screen {
+  .panel {
+    .tab-pane {
+      /**
+       * Do NOT use will-change / transform / filter here (or leave them behind
+       * after the animation through fill-mode "forwards"/"both").
+       * They turn the tab pane into the containing block for position: fixed
+       * descendants, which breaks the full-screen mode of the HTMLEditorField
+       * (the editor is then sized to the viewport, but offset by the tab pane's position).
+       */
+      transition: opacity 270ms ease-out;
+    }
+
+    .tab-pane[aria-hidden="true"] {
+      display: none;
+    }
+
+    .tab-pane[aria-hidden="false"] {
+      animation: softReveal 270ms ease-out backwards;
+    }
+  }
+
+  @keyframes softReveal {
+    0% {
+      opacity: 0;
+      // transform: translateY(10px);
+      // filter: blur(2px);
+    }
+    60% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}

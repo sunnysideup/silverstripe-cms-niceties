@@ -1,0 +1,41 @@
+/**
+ * tree
+ */
+
+.jstree-apple .jstree-clicked {
+  background-color: var(--cmsn-tree-selected) !important;
+}
+
+.jstree-apple .jstree-hovered {
+  background-color: var(--cmsn-tree-hover) !important;
+}
+
+/**
+ * Status labels (Modified / Draft) on the tree rows.
+ * Core caps the label at 40% of the row width, so on narrow rows (nested pages) the text spills out
+ * of the label and the row (overflow: hidden) cuts it off on the right. Let the label fit its text.
+ */
+.cms-content-tools .cms-tree.jstree span.badge {
+  max-width: none;
+}
+
+/**
+ * Core gives every open sub-list a margin-right of -20px (".cms li.jstree-open > ul"), which pushes the rows of
+ * nested pages (and their labels) past the right edge of the tree, where the container (overflow-x: hidden) cuts them off.
+ */
+.cms-content-tools .cms-tree.jstree li.jstree-open > ul {
+  margin-right: 0;
+}
+
+/**
+ * Buttons above the tree ("Add new Page", "Batch actions", view controls).
+ * The panel is narrow, so "Batch actions" wraps onto a second line, where core leaves it flush against
+ * the button above and indented by its 5px left margin. A gap gives space between rows and columns,
+ * and replaces the left margin so a wrapped button lines up with the one above.
+ */
+.cms-content-toolbar .cms-actions-buttons-row {
+  gap: 0.5rem;
+  > .btn:not(:first-child) {
+    margin-left: 0;
+  }
+}

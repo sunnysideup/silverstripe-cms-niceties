@@ -1,0 +1,21 @@
+/**
+ * GridField: "add existing" autocompleter
+ */
+@include lg-screen {
+  // make it easier to use this field! see more ...
+
+  .cms-container--content-mode .grid-field .add-existing-autocompleter input.relation-search {
+    width: 37vw;
+  }
+
+  .add-existing-autocompleter {
+    input.text {
+      height: 17px !important;
+      min-height: 17px !important;
+      box-sizing: revert !important;
+    }
+    button {
+      padding: 6px 9px 5px 9px !important;
+    }
+  }
+}

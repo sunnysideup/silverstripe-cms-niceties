@@ -1,0 +1,134 @@
+/**
+ * GridField: the fieldset around the whole field (title, toolbar, table, footer)
+ *
+ * Note: the same selector is declared twice (large gridfield, then description/shadow overrides).
+ * Keep the order: the second block overrides the first.
+ */
+@include lg-screen {
+  /**
+   * large gridfield
+   */
+  fieldset.grid-field.ss-gridfield {
+    box-shadow: none !important;
+    margin-bottom: 2rem;
+    padding-bottom: 10px !important;
+    padding: 0px !important;
+    border-radius: 0.3rem;
+    background-color: var(--cmsn-gridfield-soft) !important;
+    border: 1px solid var(--cmsn-gridfield-border) !important;
+    border: none;
+    > span.description {
+      display: block;
+      padding: 1rem;
+      margin-bottom: 0rem;
+      font-style: normal;
+      text-align: center;
+      font-weight: bold;
+      background-color: var(--bs-white) !important;
+    }
+    // action section above the table (add, search, export buttons)
+    .toolbar--content {
+      margin-top: 0 !important;
+      margin-right: 0;
+      margin-left: 0;
+      background-color: var(--cmsn-gridfield-soft);
+      border-bottom: 1px solid var(--cmsn-line); // same colour as the outer border of the gridfield (see below)
+    }
+    > .pagination-records-number {
+      display: none;
+    }
+    .toolbar--content::after {
+      display: table;
+      clear: both;
+      content: "";
+    }
+
+    .btn-toolbar button,
+    button[name="showFilter"],
+    button[name="Close"] {
+      background-color: var(--bs-secondary);
+      border-color: var(--bs-white) !important;
+      color: var(--bs-white);
+      opacity: 0.77;
+      &:hover {
+        opacity: 1;
+      }
+      &[icon="add"] {
+        background-color: var(--bs-primary);
+        border-color: var(--bs-gray) !important;
+      }
+    }
+    button[name="showFilter"],
+    button[name="Close"] {
+      margin-right: 0;
+    }
+
+    table {
+      min-width: 100% !important;
+      margin-right: 0 !important;
+      margin-left: 0 !important;
+    }
+
+    .sortablerowsheading {
+      padding-top: 0.4rem !important;
+      padding-bottom: 0.4rem !important;
+      border-top: 1px solid var(--bs-white) !important;
+    }
+
+    tfoot td {
+      line-height: 1 !important;
+      padding-top: 1.5rem !important;
+      padding-bottom: 1.5rem !important;
+      background-color: var(--bs-white) !important;
+    }
+
+    .sortable-header th,
+    .sortablerowsheading {
+      line-height: 1 !important;
+      padding-top: 0.5rem !important;
+      padding-bottom: 0.5rem !important;
+      font-weight: bold;
+      * {
+        font-weight: bold;
+      }
+      button:after {
+        vertical-align: middle;
+      }
+    }
+    .sortable-header th {
+      overflow: hidden;
+    }
+
+    .sortablerowsheading {
+      padding-top: 0.5rem !important;
+      padding-bottom: 0.5rem !important;
+      input.checkbox {
+        vertical-align: middle;
+      }
+    }
+
+    .sortablerowsheading * {
+      color: var(--bs-secondary) !important;
+    }
+  }
+
+  fieldset.grid-field.ss-gridfield {
+    box-shadow: rgb(var(--bs-black-rgb) / 26%) 0px 1px 2px; //#f1f3f6
+    border: 1px solid var(--cmsn-line);
+    > span.description {
+      display: block;
+      font-family: serif;
+      font-style: italic;
+      font-weight: 400;
+      margin-bottom: 0;
+      padding: 0.5rem;
+      text-align: right;
+      background: var(--bs-white);
+      /* margin: -4px; */
+      margin-top: 0px;
+      border-radius: 4px;
+      border-top: 1px solid var(--cmsn-grey-light);
+      font-weight: bold;
+    }
+  }
+}
