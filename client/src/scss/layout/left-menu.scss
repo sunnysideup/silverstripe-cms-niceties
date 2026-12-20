@@ -12,7 +12,6 @@
       position: relative;
       opacity: 0.95 !important;
       > a {
-        border-top: 1px solid rgb(var(--cmsn-blue-dark-rgb) / 33.33%);
         &:hover {
           opacity: 1 !important;
           color: var(--bs-white) !important;
