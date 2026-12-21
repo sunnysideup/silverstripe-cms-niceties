@@ -56,8 +56,10 @@
   #Form_fileEditForm .nav-tabs,
   #Form_fileSelectForm .nav-tabs {
     margin-top: 0 !important;
-    * {
-      color: var(--cmsn-text-dark) !important;
+    // Not the font icons: they inherit this dark colour from their button, but can now be coloured separately
+    // (e.g. the blue icons in the Files header, top-bar-lines.scss), which an !important rule here would block.
+    *:not([class*="font-icon-"]) {
+      color: var(--cmsn-menu-blue)!important;
     }
     .ui-state-active,
     a.active {

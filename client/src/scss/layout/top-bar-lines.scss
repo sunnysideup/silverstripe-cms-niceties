@@ -105,6 +105,36 @@ body.cms #ModelAdmin .cms-content-header.north .cms-content-header-info {
 }
 
 /**
+ * Files (AssetAdmin): the toolbar is a flex column (content-header.scss), so the core vertical centring
+ * (`align-items: center`) no longer applies and the title row hugs the top. Give the title row the height
+ * above the yellow line and centre its content in it. The 0.5rem padding on the breadcrumb is not needed then.
+ */
+body.cms .AssetAdmin .toolbar.toolbar--north > .toolbar__navigation {
+  box-sizing: border-box;
+  min-height: calc(53px - var(--cmsn-bar-line));
+  align-items: center;
+
+  .breadcrumb__container {
+    padding-top: 0 !important;
+  }
+
+  // Icons (search toggle and any other font icon in the row): the same blue as the title.
+  // !important: content-header.scss colours everything in `.toolbar.toolbar--north` with !important.
+  .btn,
+  .btn__icon,
+  [class*="font-icon-"],
+  [class*="font-icon-"]::before {
+    color: var(--cmsn-menu-blue) !important;
+  }
+
+  // Title: 13px from the top (set by hand after checking it in the CMS). !important and the long selector
+  // outrank the `padding-top: 0rem !important` on the header h2 in content-header.scss.
+  .breadcrumb__container h2.breadcrumb__item-title {
+    padding-top: 13px !important;
+  }
+}
+
+/**
  * Edit form of a record (ModelAdmin item, GridField detail form): #Form_ItemEditForm.
  * content-header.scss pulls the title row up with a negative top margin (about 7px too high for the line).
  * Reset it and give the row the same 53px height. Its own bottom border (end of the title row) is hidden under the bar.

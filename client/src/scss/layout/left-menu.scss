@@ -20,12 +20,6 @@
             color: var(--bs-white) !important;
           }
         }
-        .menu__icon {
-          display: none;
-        }
-        .text {
-          margin-left: 0;
-        }
         .toggle-children {
           position: absolute;
           top: 0;
@@ -96,18 +90,13 @@
     -ms-overflow-style: none; /* IE and Edge */
   }
 
-  .cms-menu__list {
-    &.collapsed {
-      > .link.children,
-      > .current.children {
-        > a {
-          .menu__icon {
-            display: block;
-          }
-        }
-      }
-    }
-  }
+}
+
+/**
+ * White line under every item in the left menu (also the items inside the groups).
+ */
+.cms-menu__list li {
+  border-bottom: 1px solid #fff;
 }
 
 /**
