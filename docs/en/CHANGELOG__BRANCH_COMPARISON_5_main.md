@@ -28,12 +28,13 @@ Compared: `5` (34d52e3) -> `main` (6ce3910), generated 2026-12-07.
   - `ThumbnailGenerator.assetadmin` and `ThumbnailGenerator.assetadminopen` are replaced with `CMSNicetiesThumbnailGenerator`.
   - The route `cms-niceties-thumbnail/$ID!/$Width!/$Height!` is registered. It could clash with a project route of the same name.
   - Fix: override the Injector entries in your own config if you use a custom thumbnail generator.
-- `FileHashRepair` is enabled by default. It updates `FileHash` in `File`, `File_Live` and `File_Versions` when browsing the Files section. Set `Sunnysideup\CMSNiceties\Api\FileHashRepair.enabled: false` to disable it.
+- `FileHashRepair` is enabled by default. It updates `FileHash` in `File`, `File_Live` and `File_Versions` of files that are missing when browsing the Files section, using the central `Sunnysideup\ResizeAllImages\Api\FileHasher` (new requirement: `sunnysideup/resize-all-images`). Set `Sunnysideup\CMSNiceties\Api\FileHashRepair.enabled: false` to disable it.
 
 ### Composer
 
 - `silverstripe/cms` is now `^6.0` (was `^4.0 || ^5.0`). CMS 4 and 5 are no longer supported, and this also requires a newer PHP.
 - `sunnysideup/cms-dark-theme` is now `dev-main` (was `5.x-dev`).
+- `sunnysideup/resize-all-images` (`dev-main`) is a new requirement, for the shared hash fixer.
 - `sunnysideup/sswebpack_engine_only` (dev) is now `dev-main` (was `5.x-dev`).
 - `undefinedoffset/sortablegridfield` is now a hard requirement at `^3` (was a suggest at `^2`).
 - The code now uses typed constants (`private const string`), `#[Override]` and `str_ends_with`, which need PHP 8.3 or newer (unconfirmed exact minimum).

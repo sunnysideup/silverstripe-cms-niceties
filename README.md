@@ -76,6 +76,10 @@ Memory:
   image is shown from then on (one broken tile at most, once). A flush resets these marks.
 - Whatever cannot be resampled (too large, SVG, errors) shows the original file for public images.
 
+Hash repair:
+
+- If a thumbnail is asked for a file that is missing, the hash of the file record may just be out of date (the file is there). `FileHashRepair` then asks the central `FileHasher` of `sunnysideup/resize-all-images` to fix it (draft, live and versions), if the member can edit the file. Switch off with `Sunnysideup\CMSNiceties\Api\FileHashRepair.enabled: false`. Healthy files cost nothing.
+
 Other:
 
 - public thumbnails are linked directly (core drops any thumbnail over 200KB, which is only meant for inline previews of protected files).

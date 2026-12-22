@@ -15,7 +15,8 @@
   "require": {
     "silverstripe/cms": "^6.0",
     "undefinedoffset/sortablegridfield": "^3",
-    "sunnysideup/cms-dark-theme": "dev-main"
+    "sunnysideup/cms-dark-theme": "dev-main",
+    "sunnysideup/resize-all-images": "dev-main"
   },
   "require-dev": {
     "sunnysideup/sswebpack_engine_only": "dev-main"
