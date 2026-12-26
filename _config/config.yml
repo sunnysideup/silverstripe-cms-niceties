@@ -10,6 +10,8 @@ SilverStripe\i18n\i18n:
   locale: en_GB
 
 SilverStripe\Admin\LeftAndMain:
+  extensions:
+    - Sunnysideup\CMSNiceties\Extensions\EnvironmentColourExtension
   extra_requirements_css:
     - 'sunnysideup/cms-niceties: client/dist/main.css'
   help_links:

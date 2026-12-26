@@ -285,6 +285,11 @@ class MyClass extends DataObject
 
 ```
 
+### Dev and test warning colour
+
+The yellow line under the CMS top bars is red in dev mode and orange in test mode. Live stays yellow.
+It works without any setup (see `EnvironmentColourExtension`).
+
 ### add colours to CMS
 
 ```yml
